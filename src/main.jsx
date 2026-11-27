@@ -40,12 +40,12 @@ const questions = [
   ['¿Cuánto tiempo demora una reparación?', 'Depende de la falla y de la evaluación del equipo. Consulta el plazo estimado para tu caso.', 'repair'],
   ['¿Realizan cambios de pantalla?', 'Indícanos el modelo de tu celular y el estado de la pantalla para consultar las opciones.', 'screen'],
   ['¿Puedo consultar por equipos y accesorios?', 'Sí. Escríbenos con el modelo o accesorio que buscas para consultar disponibilidad.', 'phones'],
-  ['¿Dónde están ubicados?', `Estamos en ${contact.location}, con referencia en ${contact.landmark}. Escríbenos para coordinar tu visita.`, 'general'],
+  ['¿Dónde están ubicados?', `Estamos en ${contact.city}, Perú. Escríbenos para coordinar tu visita.`, 'general'],
 ]
 
 const highlights = [
   [Wrench, 'Servicio técnico'], [Headset, 'Atención personalizada'],
-  [Smartphone, 'Tecnología móvil'], [MapPin, 'Atención en Chiclayo'],
+  [Smartphone, 'Tecnología móvil'], [MapPin, `Atención en ${contact.city}`],
 ]
 
 function WhatsAppIcon({ size = 20 }) {
@@ -121,9 +121,9 @@ function Hero() {
       <div className="container">
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="hero-location"><MapPin size={15} aria-hidden="true" /> Servicio técnico en Chiclayo</p>
+            <p className="hero-location"><MapPin size={15} aria-hidden="true" /> Servicio técnico en {contact.city}</p>
             <h1 id="hero-title">Tu celular en manos de <em>especialistas.</em></h1>
-            <p>En Percy &amp; Enrique trabajamos para que vuelvas a estar conectado. Encuentra soluciones de servicio técnico, reparación y tecnología móvil en Chiclayo.</p>
+            <p>En Percy &amp; Enrique trabajamos para que vuelvas a estar conectado. Encuentra soluciones de servicio técnico, reparación y tecnología móvil en {contact.city}.</p>
             <div className="actions">
               <WhatsApp topic="diagnosis">Solicitar diagnóstico</WhatsApp>
               <a className="button button-outline" href="#servicios">Conocer nuestros servicios <ChevronDown size={16} aria-hidden="true" /></a>
@@ -243,7 +243,7 @@ function About() {
         <div className="about-copy">
           <p>En Percy &amp; Enrique Telecomunicaciones entendemos que un celular es mucho más que un dispositivo. Es nuestra conexión con el trabajo, la familia, los amigos y los momentos que forman parte de nuestra vida.</p>
           <p>Nuestra propuesta está enfocada en ofrecer soluciones de tecnología móvil y atención cercana a quienes buscan reparar, renovar o mejorar sus equipos.</p>
-          <p>Desde Chiclayo, buscamos ayudarte a encontrar la solución que necesitas para seguir conectado.</p>
+          <p>Desde {contact.city}, buscamos ayudarte a encontrar la solución que necesitas para seguir conectado.</p>
         </div>
       </div>
     </section>
@@ -285,7 +285,7 @@ function Contact() {
           <WhatsApp className="button button-dark">Hablar por WhatsApp</WhatsApp>
         </div>
         <div className="contact-details">
-          <div><MapPin size={22} aria-hidden="true" /><p><strong>{contact.location}</strong><span>Referencia: {contact.landmark}</span></p></div>
+          <div><MapPin size={22} aria-hidden="true" /><p><strong>{contact.city}, Perú</strong></p></div>
           <div><Phone size={20} aria-hidden="true" /><p><strong>WhatsApp</strong><WhatsApp className="contact-link" icon={false}>{contact.primary.label}</WhatsApp></p></div>
           <div><Headset size={21} aria-hidden="true" /><p><strong>Contacto alternativo</strong><WhatsApp className="contact-link" icon={false} number={contact.secondary.number}>{contact.secondary.label}</WhatsApp></p></div>
         </div>
@@ -308,8 +308,7 @@ function Footer() {
           </div>
           <div>
             <h2>Contacto</h2>
-            <p>{contact.location}</p>
-            <p>{contact.landmark}</p>
+            <p>{contact.city}, Perú</p>
             <WhatsApp className="footer-link" icon={false}>{contact.primary.label}</WhatsApp>
             <WhatsApp className="footer-link" icon={false} number={contact.secondary.number}>{contact.secondary.label}</WhatsApp>
           </div>

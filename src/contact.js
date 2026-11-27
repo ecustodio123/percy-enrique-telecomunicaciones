@@ -1,8 +1,7 @@
 export const contact = {
   primary: { number: '51995130448', label: '+51 995 130 448' },
   secondary: { number: '51936251274', label: '+51 936 251 274' },
-  location: 'Chiclayo, Lambayeque, Perú',
-  landmark: 'Centro Comercial Cubas Plaza',
+  city: 'Lima',
 }
 
 export const messages = {
